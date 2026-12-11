@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Не удалось выполнить действие — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Не удалось выполнить действие</h1>
+<p class="alert alert-warning" role="alert" th:text="${message}"></p><a th:href="@{/dashboard}" >Вернуться в кабинет</a>
+</main></body></html>

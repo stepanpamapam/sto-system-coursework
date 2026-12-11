@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Об авторе — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Об авторе</h1>
+<dl>
+<dt>Автор</dt><dd>Кузнецов Степан Андреевич</dd>
+<dt>Группа</dt><dd>ТРПО24-4</dd>
+<dt>Учебное заведение</dt><dd>Финансовый университет при Правительстве Российской Федерации</dd>
+<dt>Контакт</dt><dd><a href="https://github.com/stepanpamapam">Профиль автора на GitHub</a></dd>
+<dt>Работа с технологиями</dt><dd>В ходе курсовой я работал с Java и Spring Boot, подключал PostgreSQL и проверял запуск приложения через Docker Compose.</dd>
+<dt>Сроки по плану</dt><dd>12 октября — 11 декабря 2026 года. Защита 22 декабря 2026 года.</dd>
+</dl>
+</main></body></html>

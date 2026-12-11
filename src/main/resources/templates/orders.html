@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявки на обслуживание — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Заявки на обслуживание</h1>
+<a th:href="@{/my/orders/new}" th:if="${mine}">Новая заявка</a><form class="filters" th:action="@{${path}}" method="get"><label>Поиск<input class="form-control" type="text" name="q" th:value="${q}"></label><label>Сортировка<select class="form-select" name="sort"><option value="date" th:selected="${sort == 'date'}">Дата создания</option><option value="car" th:selected="${sort == 'car'}">Госномер</option><option value="client" th:selected="${sort == 'client'}">Клиент</option><option value="status" th:selected="${sort == 'status'}">Статус</option></select></label><label>Статус<select class="form-select" name="status"><option value="">Все</option>
+<option th:each="s : ${statuses}" th:value="${s.name()}" th:selected="${status == s}" th:text="${s.label}"></option></select></label><button class="btn btn-primary">Применить</button></form><p th:if="${orders.isEmpty()}">Записи не найдены.</p><div class="table-responsive"><table class="table table-hover align-middle" th:unless="${orders.isEmpty()}"><thead><tr><th scope="col">№</th><th scope="col">Клиент</th><th scope="col">Автомобиль</th><th scope="col">Услуга</th><th scope="col">Желаемая дата</th><th scope="col">Статус</th><th scope="col">Итог, ₽</th><th scope="col">Результат</th></tr></thead><tbody><tr th:each="o : ${orders}"><td th:text="${o.id}"></td><td th:text="${o.client.fullName}"></td><td th:text="${o.car.plate}"></td><td th:text="${o.requestedService.name}"></td><td th:text="${o.desiredDate}"></td><td th:text="${o.status.label}"></td><td th:text="${o.totalPrice}"></td><td><span th:if="${mine}" th:text="${o.result}"></span><a th:href="@{/staff/orders/edit(id=${o.id})}" th:unless="${mine}">Открыть</a></td></tr></tbody></table></div>
+</main></body></html>

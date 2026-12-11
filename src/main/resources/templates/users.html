@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пользователи — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Пользователи</h1>
+<a th:href="@{/admin/users/edit}" th:if="${viewerRole == 'ADMIN'}">Добавить пользователя</a><form class="filters" th:action="@{/staff/users}" method="get"><label>Поиск<input class="form-control" type="text" name="q" th:value="${q}"></label><label>Сортировка<select class="form-select" name="sort"><option value="fullName" th:selected="${sort == 'fullName'}">ФИО</option><option value="email" th:selected="${sort == 'email'}">Email</option><option value="role" th:selected="${sort == 'role'}">Роль</option></select></label><button class="btn btn-primary">Применить</button></form><p th:if="${users.isEmpty()}">Записи не найдены.</p><div class="table-responsive"><table class="table table-hover align-middle" th:unless="${users.isEmpty()}"><thead><tr><th scope="col">ФИО</th><th scope="col">Email</th><th scope="col">Телефон</th><th scope="col">Роль</th><th scope="col">Управление</th></tr></thead><tbody><tr th:each="u : ${users}"><td th:text="${u.fullName}"></td><td th:text="${u.email}"></td><td th:text="${u.phone}"></td><td th:text="${u.role}"></td><td><div th:if="${viewerRole == 'ADMIN'}"><a th:href="@{/admin/users/edit(id=${u.id})}" >Профиль</a><th:block th:if="${u.email != current}"><form class="stack" th:action="@{/admin/users/role}" method="post"><input type="hidden" name="id" th:value="${u.id}"><label>Новая роль<select class="form-select" name="role"><option th:each="r : ${roles}" th:value="${r.name()}" th:selected="${u.role == r}" th:text="${r.name()}"></option></select></label><button class="btn btn-primary">Изменить роль</button></form><form class="stack" th:action="@{/admin/users/delete}" method="post"><input type="hidden" name="id" th:value="${u.id}"><button class="btn btn-outline-danger">Удалить</button></form></th:block></div></td></tr></tbody></table></div>
+</main></body></html>

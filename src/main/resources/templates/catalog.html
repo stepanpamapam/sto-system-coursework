@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог услуг — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Каталог услуг</h1>
+<a th:href="@{/admin/catalog/edit}" th:if="${viewerRole == 'ADMIN'}">Добавить услугу</a><form class="filters" th:action="@{/catalog}" method="get"><label>Поиск<input class="form-control" type="text" name="q" th:value="${q}"></label><label>Сортировка<select class="form-select" name="sort"><option value="name" th:selected="${sort == 'name'}">Название</option><option value="price" th:selected="${sort == 'price'}">Цена по возрастанию</option><option value="priceDesc" th:selected="${sort == 'priceDesc'}">Цена по убыванию</option></select></label><button class="btn btn-primary">Применить</button></form><p th:if="${items.isEmpty()}">Записи не найдены.</p><div class="table-responsive"><table class="table table-hover align-middle" th:unless="${items.isEmpty()}"><thead><tr><th scope="col">Услуга</th><th scope="col">Описание</th><th scope="col">Стоимость, ₽</th><th scope="col">Управление</th></tr></thead><tbody><tr th:each="item : ${items}"><td th:text="${item.name}"></td><td th:text="${item.description}"></td><td th:text="${item.price}"></td><td><div th:if="${viewerRole == 'ADMIN'}"><a th:href="@{/admin/catalog/edit(id=${item.id})}" >Изменить</a><form class="stack" th:action="@{/admin/catalog/delete}" method="post"><input type="hidden" name="id" th:value="${item.id}"><button class="btn btn-outline-danger">Удалить</button></form></div></td></tr></tbody></table></div>
+</main></body></html>

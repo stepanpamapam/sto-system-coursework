@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: sto_coursework
+      POSTGRES_USER: sto
+      POSTGRES_PASSWORD: "${STO_DB_PASSWORD:-sto-local-demo-db}"
+    volumes:
+      - sto_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sto -d sto_coursework"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      STO_DB_URL: jdbc:postgresql://db:5432/sto_coursework
+      STO_DB_USER: sto
+      STO_DB_PASSWORD: "${STO_DB_PASSWORD:-sto-local-demo-db}"
+      STO_ADMIN_EMAIL: "${STO_ADMIN_EMAIL:-admin@example.test}"
+      STO_ADMIN_PASSWORD: "${STO_ADMIN_PASSWORD:-StoDemo2026!}"
+    ports:
+      - "127.0.0.1:${STO_PORT:-8080}:8080"
+
+volumes:
+  sto_data:

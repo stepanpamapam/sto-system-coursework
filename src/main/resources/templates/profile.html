@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой профиль — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Мой профиль</h1>
+<p th:text="${profile.email}"></p><p th:if="${param.saved}">Профиль сохранён.</p><form class="stack" th:action="@{/profile}" method="post"><label>ФИО<input class="form-control" type="text" name="fullName" required maxlength="255" th:value="${profile.fullName}"></label><label>Телефон<input class="form-control" type="tel" name="phone" maxlength="50" th:value="${profile.phone}"></label><button class="btn btn-primary">Сохранить</button></form>
+</main></body></html>

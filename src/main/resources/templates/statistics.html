@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статистика — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Статистика</h1>
+<dl><dt>Пользователи</dt><dd th:text="${users}"></dd><dt>Всего заявок</dt><dd th:text="${total}"></dd>
+<dt>Среднее время до начала работы</dt><dd th:text="${average == null ? 'Пока нет данных' : #numbers.formatDecimal(average, 1, 1) + ' мин.'}"></dd></dl>
+<h2>Заявки по статусам</h2><ul class="chart"><li th:each="entry : ${counts}">
+<span th:text="${entry.key.label}"></span><meter min="0" th:max="${total == 0 ? 1 : total}" th:value="${entry.value}"></meter>
+<strong th:text="${entry.value}"></strong></li></ul>
+</main></body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Кабинет</h1>
+<p th:text="${viewerName}"></p><div class="links"><a th:href="@{/profile}" >Мой профиль</a><a th:href="@{/my/cars}" th:if="${viewerRole == 'CLIENT'}">Мои автомобили</a><a th:href="@{/my/orders}" th:if="${viewerRole == 'CLIENT'}">Мои заявки</a><a th:href="@{/staff/orders}" th:if="${viewerRole == 'EMPLOYEE' or viewerRole == 'ADMIN'}">Заявки СТО</a><a th:href="@{/staff/cars}" th:if="${viewerRole == 'EMPLOYEE' or viewerRole == 'ADMIN'}">Автомобили</a><a th:href="@{/staff/users}" th:if="${viewerRole == 'EMPLOYEE' or viewerRole == 'ADMIN'}">Клиенты и пользователи</a><a th:href="@{/admin/statistics}" th:if="${viewerRole == 'ADMIN'}">Статистика</a></div>
+</main></body></html>

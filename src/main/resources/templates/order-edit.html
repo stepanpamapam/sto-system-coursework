@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка заявки — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Карточка заявки</h1>
+<dl>
+<dt>Номер</dt><dd th:text="${order.id}"></dd>
+<dt>Клиент</dt><dd th:text="${order.client.fullName}"></dd>
+<dt>Автомобиль</dt><dd th:text="${order.car.plate}"></dd>
+<dt>Запрошенная услуга</dt><dd th:text="${order.requestedService.name}"></dd>
+<dt>Желаемая дата</dt><dd th:text="${order.desiredDate}"></dd>
+<dt>Комментарий клиента</dt><dd th:text="${order.comment}"></dd>
+<dt>Текущий статус</dt><dd th:text="${order.status.label}"></dd>
+</dl><section th:if="${next.isEmpty()}"><h2>Итог</h2><p th:text="${order.serviceDate}"></p><p th:text="${order.totalPrice}"></p>
+<ul><li th:each="item : ${order.completedServices}" th:text="${item.name}"></li></ul><p th:text="${order.result}"></p></section>
+<section th:unless="${next.isEmpty()}"><form class="stack" th:action="@{/staff/orders/edit}" method="post"><input type="hidden" name="id" th:value="${order.id}"><input type="hidden" name="version" th:value="${order.version}"><label>Статус<select class="form-select" name="status" required><option th:each="s : ${next}" th:value="${s.name()}" th:text="${s.label}"></option></select></label><label>Дата обслуживания<input class="form-control" type="date" name="serviceDate" th:min="${order.createdAt.toLocalDate()}" th:max="${latestBookingDate}" th:value="${order.serviceDate}"></label><fieldset><legend>Оказанные услуги</legend><label class="check" th:each="item : ${items}"><input class="form-check-input" type="checkbox" name="completed" th:value="${item.id}" th:checked="${selected.contains(item.id)}"><span th:text="${item.name}"></span></label></fieldset><label>Итоговая стоимость, ₽<input class="form-control" type="number" name="total" min="0" step="0.01" th:value="${order.totalPrice}"></label><label>Результат<textarea class="form-control" name="result" maxlength="1000" th:text="${order.result}"></textarea></label><button class="btn btn-primary">Сохранить</button></form></section>
+</main></body></html>

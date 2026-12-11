@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка автомобиля — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Карточка автомобиля</h1>
+<form class="stack" th:action="@{${admin ? '/admin/cars/save' : '/my/cars/save'}}" method="post"><input type="hidden" name="id" th:value="${car?.id}"><label th:if="${admin and car == null}">Владелец<select class="form-select" name="ownerId" required><option th:each="owner : ${owners}" th:value="${owner.id}" th:text="${owner.fullName + ' · ' + owner.email}"></option></select></label><label>Марка<input class="form-control" type="text" name="make" required maxlength="100" th:value="${car?.make}"></label><label>Модель<input class="form-control" type="text" name="model" required maxlength="100" th:value="${car?.model}"></label><label>Госномер<input class="form-control" type="text" name="plate" required maxlength="20" placeholder="А123АА77" th:value="${car?.plate}"></label><label>Год выпуска<input class="form-control" type="number" name="year" required min="1886" th:max="${currentYear}" th:value="${car?.productionYear}"></label><button class="btn btn-primary">Сохранить</button></form>
+</main></body></html>

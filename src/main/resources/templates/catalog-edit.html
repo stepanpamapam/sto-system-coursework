@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка услуги — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Карточка услуги</h1>
+<form class="stack" th:action="@{/admin/catalog/save}" method="post"><input type="hidden" name="id" th:value="${item?.id}"><label>Название<input class="form-control" type="text" name="name" required maxlength="150" th:value="${item?.name}"></label><label>Описание<textarea class="form-control" name="description" rows="4" required maxlength="1000" th:text="${item?.description}"></textarea></label><label>Стоимость, ₽<input class="form-control" type="number" name="price" required min="0" step="0.01" th:value="${item?.price}"></label><button class="btn btn-primary">Сохранить</button></form>
+</main></body></html>

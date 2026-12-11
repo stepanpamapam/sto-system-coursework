@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новая заявка — СТО</title><link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><header><nav>
+<a th:href="@{/}">СТО</a><a th:href="@{/about}">Об авторе</a>
+<th:block th:if="${signedIn}">
+<a th:href="@{/dashboard}">Кабинет</a><a th:href="@{/catalog}">Услуги</a>
+<form th:action="@{/logout}" method="post"><button class="btn btn-outline-light">Выйти</button></form>
+</th:block>
+</nav></header><main><h1>Новая заявка</h1>
+<p th:if="${cars.isEmpty()}">Сначала <a th:href="@{/my/cars/edit}">добавьте автомобиль</a>.</p>
+<p th:if="${items.isEmpty()}">Услуг пока нет. Каталог заполняет администратор.</p><form class="stack" th:action="@{/my/orders/new}" method="post"><label>Автомобиль<select class="form-select" name="carId" required><option th:each="c : ${cars}" th:value="${c.id}" th:text="${c.plate}"></option></select></label>
+<label>Услуга<select class="form-select" name="serviceId" required><option th:each="item : ${items}" th:value="${item.id}" th:text="${item.name}"></option></select></label><label>Желаемая дата<input class="form-control" type="date" name="date" required th:min="${today}" th:max="${latestBookingDate}"></label><label>Комментарий<textarea class="form-control" name="comment" maxlength="1000"></textarea></label><button class="btn btn-primary" th:disabled="${cars.isEmpty() or items.isEmpty()}">Отправить</button></form>
+</main></body></html>
